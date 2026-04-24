@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0A1628;
+  --electric-blue: #1E6FFF;
+  --light: #F0F4FF;
+  --muted: #8B9CC8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #0A1628;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated film-grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: grain 0.4s steps(2) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0) }
+  10%       { transform: translate(-3%, -8%) }
+  20%       { transform: translate(-12%, 4%) }
+  30%       { transform: translate(5%, -20%) }
+  40%       { transform: translate(-4%, 18%) }
+  50%       { transform: translate(-12%, 8%) }
+  60%       { transform: translate(10%, -1%) }
+  70%       { transform: translate(1%, 12%) }
+  80%       { transform: translate(2%, 30%) }
+  90%       { transform: translate(-8%, 8%) }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar            { width: 3px; }
+::-webkit-scrollbar-track      { background: #060e1a; }
+::-webkit-scrollbar-thumb      { background: #1E6FFF; border-radius: 2px; }
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-hover {
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.glass-hover:hover {
+  background: rgba(30, 111, 255, 0.06);
+  border-color: rgba(30, 111, 255, 0.2);
+}
+
+/* Word reveal — Hero headline */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-right: 0.22em;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Horizontal scroll track */
+.h-scroll-track {
+  display: flex;
+  will-change: transform;
+}
